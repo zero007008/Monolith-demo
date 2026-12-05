@@ -1,4 +1,4 @@
-import { signSession, validSession, json } from "./_auth.js";
+import { signSession, validSession, json } from "../lib/auth.js";
 export default async function handler(req) {
   if (req.method === "GET") return json({authenticated:validSession(req)});
   if (req.method === "DELETE") return json({ok:true},200,{"set-cookie":"fm_session=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0"});
