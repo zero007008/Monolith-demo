@@ -1,0 +1,15 @@
+FROM debian:bookworm-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends g++ ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+COPY server.cpp /app/server.cpp
+COPY index.html /app/index.html
+
+RUN g++ -std=c++17 -O2 -pthread -Wall -Wextra /app/server.cpp -o /app/monolith-server
+
+ENV PORT=80
+EXPOSE 80
+CMD ["/app/monolith-server"]
