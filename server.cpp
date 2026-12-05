@@ -1,7 +1,8 @@
 #include <arpa/inet.h>
+#include <algorithm>
 #include <csignal>
+#include <cstdint>
 #include <cstdlib>
-#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <sstream>
@@ -94,8 +95,8 @@ void serveClient(int client) {
                     << "Content-Type: text/html; charset=utf-8\r\n"
                     << "Content-Length: " << length << "\r\n"
                     << "Connection: close\r\n\r\n";
-            const auto text = headers.str();
-            sendAll(client, text.data(), text.size());
+            const auto headerText = headers.str();
+            sendAll(client, headerText.data(), headerText.size());
         } else {
             std::ostringstream body;
             body << file.rdbuf();
@@ -128,7 +129,7 @@ int main() {
     sockaddr_in address{};
     address.sin_family = AF_INET;
     address.sin_addr.s_addr = htonl(INADDR_ANY);
-    address.sin_port = htons(static_cast<uint16_t>(port));
+    address.sin_port = htons(static_cast<std::uint16_t>(port));
 
     if (bind(server, reinterpret_cast<sockaddr*>(&address), sizeof(address)) < 0) {
         std::cerr << "bind() failed on port " << port << "\n";
